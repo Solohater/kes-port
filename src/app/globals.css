@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Kes Creates Crisp Alabaster Light Mode */
+  --bg: #FAFBFB;
+  --bg-elevated: #FFFFFF;
+  --bg-blueprint: #0B1335;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(11, 19, 53, 0.10);
+  --card-border-hover: rgba(11, 19, 53, 0.35);
+  --text: #0A1010;
+  --text-muted: #44444C;
+  --text-subtle: #6E717C;
+  --accent: #0B1335;
+  --accent-gold: #FDB714;
+  --accent-purple: #483189;
+  --accent-subtle: rgba(11, 19, 53, 0.06);
+  --nav-bg: rgba(250, 251, 251, 0.86);
+  --grid-line: rgba(11, 19, 53, 0.055);
+}
+
+.dark {
+  /* Kes Creates Midnight Navy / Obsidian Dark Mode */
+  --bg: #070B19;
+  --bg-elevated: #0B1335;
+  --bg-blueprint: #050814;
+  --card-bg: rgba(11, 19, 53, 0.65);
+  --card-border: rgba(250, 251, 251, 0.10);
+  --card-border-hover: rgba(253, 183, 20, 0.45);
+  --text: #FAFBFB;
+  --text-muted: #B8C0D2;
+  --text-subtle: #7C879E;
+  --accent: #FDB714;
+  --accent-gold: #FDB714;
+  --accent-purple: #8B72D6;
+  --accent-subtle: rgba(253, 183, 20, 0.10);
+  --nav-bg: rgba(7, 11, 25, 0.85);
+  --grid-line: rgba(250, 251, 251, 0.045);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Subtle architectural CAD grid background */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-nav {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+}
+
+.arch-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.arch-card:hover {
+  border-color: var(--card-border-hover);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(135, 169, 195, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 169, 195, 0.6);
+}
